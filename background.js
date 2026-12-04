@@ -5,9 +5,12 @@ let width = canvas.width = window.innerWidth;
 let height = canvas.height = window.innerHeight;
 
 window.addEventListener('resize', () => {
+    // Sur mobile, la barre d'adresse change la hauteur pendant le défilement :
+    // on ne recrée les particules que si la largeur change.
+    const widthChanged = window.innerWidth !== width;
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    init();
+    if (widthChanged) init();
 });
 
 // Combined character set: numbers, math symbols, and Font Awesome 5 Free (Solid) icons
@@ -142,7 +145,8 @@ class Particle {
 
 function init() {
     particles.length = 0;
-    const particleCount = 450;
+    // Moins de particules sur les petits écrans (le calcul des liens coûte cher sur mobile).
+    const particleCount = Math.min(450, Math.round((width * height) / 4500));
     for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 }
 
@@ -196,13 +200,21 @@ function animate() {
     requestAnimationFrame(animate);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    init();
-    animate();
-});
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+function startBackground() {
     init();
-});
+    if (reduceMotion) {
+        // Animation désactivée à la demande de l'utilisateur : une seule image fixe.
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => p.draw(false));
+        return;
+    }
+    animate();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startBackground);
+} else {
+    startBackground();
+}
