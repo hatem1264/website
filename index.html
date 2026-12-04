@@ -1,55 +1,4 @@
-
-
-
-
 <!DOCTYPE html>
-
-<div id="counter-container">
-    <span id="user-count">--</span> personnes en ligne
-</div>
-
-<script type="module">
-    // 1. Importation des bibliothèques Firebase
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getDatabase, ref, onValue, push, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-
-    // 2. Votre configuration (à copier depuis la console Firebase)
-    const firebaseConfig = {
-        apiKey: "VOTRE_API_KEY",
-        authDomain: "VOTRE_PROJECT_ID.firebaseapp.com",
-        databaseURL: "https://VOTRE_PROJECT_ID.firebaseio.com",
-        projectId: "VOTRE_PROJECT_ID",
-        storageBucket: "VOTRE_PROJECT_ID.appspot.com",
-        messagingSenderId: "VOTRE_ID",
-        appId: "VOTRE_APP_ID"
-    };
-
-    // 3. Initialisation
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-
-    // 4. Votre logique de compteur
-    document.addEventListener('DOMContentLoaded', () => {
-        const userCountElement = document.getElementById('user-count');
-        const connectionsRef = ref(db, 'connections');
-        const connectedRef = ref(db, '.info/connected');
-
-        onValue(connectedRef, (snap) => {
-            if (snap.val() === true) {
-                const con = push(connectionsRef);
-                onDisconnect(con).remove();
-                con.set(serverTimestamp());
-            }
-        });
-
-        onValue(connectionsRef, (snap) => {
-            const count = snap.numChildren();
-            userCountElement.textContent = count;
-        });
-    });
-</script>
-</body>
-</html>
 <html lang="fr">
 <head>
     <!-- Google tag (gtag.js) -->
@@ -58,98 +7,122 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
         gtag('config', 'G-7GN6759CTG');
     </script>
     <meta charset="UTF-8">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hatem Zayeni", "url": "https://hatem1264.github.io/website/", "image": "https://hatem1264.github.io/website/img/profil.jpg", "jobTitle": "Postdoctorant en mathématiques appliquées", "worksFor": {"@type": "Organization", "name": "Institut Pprime, Université de Poitiers", "url": "https://pprime.fr/"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "École Nationale d’Ingénieurs de Tunis"}, {"@type": "CollegeOrUniversity", "name": "Université de Caen Normandie"}], "knowsAbout": ["Problèmes inverses", "Assimilation de données", "Analyse numérique", "Calcul scientifique", "Méthode des éléments finis", "Biomécanique"], "sameAs": ["https://github.com/hatem1264", "https://www.linkedin.com/in/zayeni-hatem-51ab61101/", "https://scholar.google.com/citations?user=fLQWpKAAAAAJ", "https://www.researchgate.net/profile/Hatem-Zayeni", "https://orcid.org/0000-0002-5217-9618"]}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZAYENI Hatem - Profil</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Hatem Zayeni · Mathématiques appliquées, problèmes inverses</title>
+    <meta name="description" content="Hatem Zayeni, docteur en mathématiques appliquées et postdoctorant à l’Institut Pprime (Université de Poitiers) : problèmes inverses, assimilation de données, calcul scientifique et biomécanique.">
+    <meta name="author" content="Hatem Zayeni">
+    <meta name="theme-color" content="#1c1c22">
+    <link rel="canonical" href="https://hatem1264.github.io/website/">
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Hatem Zayeni">
+    <meta property="og:title" content="Hatem Zayeni · Mathématiques appliquées, problèmes inverses">
+    <meta property="og:description" content="Hatem Zayeni, docteur en mathématiques appliquées et postdoctorant à l’Institut Pprime (Université de Poitiers) : problèmes inverses, assimilation de données, calcul scientifique et biomécanique.">
+    <meta property="og:url" content="https://hatem1264.github.io/website/">
+    <meta property="og:image" content="https://hatem1264.github.io/website/img/profil.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="Photo de Hatem Zayeni">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="background-canvas"></canvas>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <canvas id="background-canvas" aria-hidden="true"></canvas>
     <div class="container">
         <aside class="sidebar">
             <div class="profile">
-                <img src="profile_pic.png" alt="Profile Picture" class="profile-img">
-                <h1><i class="fas fa-id-badge"></i>&nbsp;ZAYENI Hatem</h1>
-                <p>Post-doctorat en Mathématiques Appliquées</p>
-                <div style="margin-top: 15px;">
-                    <a href="cv.pdf" target="_blank" class="cv-button" style="display: inline-block; background-color: #007BFF; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);"><i class="fas fa-file-pdf"></i> Voir mon CV</a>
-                </div>
-                <!-- User count display -->
-                <div style="margin-top: 15px; color: #555; font-size: 0.9em;">
-                    <i class="fas fa-users"></i> <span id="user-count">--</span> personnes en ligne
+                <img src="img/profil.webp" alt="Photo de Hatem Zayeni" class="profile-img" width="120" height="120">
+                <div class="profile-text">
+                    <p class="name">ZAYENI Hatem</p>
+                    <p class="role">Docteur en mathématiques appliquées<br>Postdoctorant à l’Institut Pprime</p>
+                    <a href="cv.pdf" target="_blank" rel="noopener" class="cv-button"><i class="fas fa-file-pdf" aria-hidden="true"></i> Voir mon CV</a>
                 </div>
             </div>
-            <nav>
+            <nav aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html"><i class="fas fa-user"></i>&nbsp;<span>Profil</span></a></li>
-                    <li><a href="education.html"><i class="fas fa-graduation-cap"></i>&nbsp;<span>Formation</span></a></li>
-                    <li><a href="skills.html"><i class="fas fa-cogs"></i>&nbsp;<span>Compétences</span></a></li>
-                    <li><a href="research.html"><i class="fas fa-flask"></i>&nbsp;<span>Recherche</span></a></li>
-                    <li><a href="publications.html"><i class="fas fa-book"></i>&nbsp;<span>Publications</span></a></li>
-                    <li><a href="teaching.html"><i class="fas fa-chalkboard-teacher"></i>&nbsp;<span>Enseignement</span></a></li>
-                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i>&nbsp;<span>Contact</span></a></li>
+                    <li><a href="index.html" aria-current="page"><i class="fas fa-user" aria-hidden="true"></i><span>Profil</span></a></li>
+                    <li><a href="education.html"><i class="fas fa-route" aria-hidden="true"></i><span>Parcours</span></a></li>
+                    <li><a href="research.html"><i class="fas fa-flask" aria-hidden="true"></i><span>Recherche</span></a></li>
+                    <li><a href="publications.html"><i class="fas fa-book" aria-hidden="true"></i><span>Publications</span></a></li>
+                    <li><a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Enseignement</span></a></li>
+                    <li><a href="skills.html"><i class="fas fa-cogs" aria-hidden="true"></i><span>Compétences</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope-open-text" aria-hidden="true"></i><span>Contact</span></a></li>
                 </ul>
             </nav>
             <div class="contact-info">
-                <a href="mailto:hatem.zayeni@unicaen.fr" class="contact-link"><i class="fas fa-envelope"></i> Email</a>
-                <a href="https://github.com/hatem1264" target="_blank" class="contact-link"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.linkedin.com/in/zayeni-hatem-51ab61101/" target="_blank" class="contact-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://scholar.google.com/citations?user=fLQWpKAAAAAJ&hl=fr&oi=ao" target="_blank" class="contact-link"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                <a href="https://orcid.org/0000-0002-5217-9618" target="_blank" class="contact-link"><i class="fab fa-orcid"></i> ORCID</a>
+                <a href="mailto:hatem.zayeni@univ-poitiers.fr" class="contact-link" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a>
+                <a href="https://github.com/hatem1264" target="_blank" rel="noopener" class="contact-link" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+                <a href="https://www.linkedin.com/in/zayeni-hatem-51ab61101/" target="_blank" rel="noopener" class="contact-link" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                <a href="https://scholar.google.com/citations?user=fLQWpKAAAAAJ&amp;hl=fr" target="_blank" rel="noopener" class="contact-link" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a>
+                <a href="https://www.researchgate.net/profile/Hatem-Zayeni" target="_blank" rel="noopener" class="contact-link" aria-label="ResearchGate" title="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a>
+                <a href="https://orcid.org/0000-0002-5217-9618" target="_blank" rel="noopener" class="contact-link" aria-label="ORCID" title="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i><span>ORCID</span></a>
             </div>
         </aside>
 
-        <main class="content">
-            <section id="slideshow" class="slideshow-container">
-                <div class="slide fade">
-                    <img src="Frontiers_DsouzaBrain_BannerImage_1500x650_DSouza-Collage_FINAL.jpg">
-                    <div class="text">Les anévrismes intracrâniens</div>
-                </div>
-                <div class="slide fade">
-                    <img src="1756843545146.jpeg">
-                    <div class="text">Glioblastome</div>
-                </div>
-                <div class="slide fade">
-                    <img src="aurelie.png">
-                    <div class="text">Cellule de glioblastome</div>
-                </div>
-                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        <main id="contenu" class="content">
+            <section class="slideshow-container" aria-roledescription="carrousel" aria-label="Illustrations des thèmes de recherche">
+                <figure class="slide active">
+                    <img src="img/anevrisme.webp" alt="Anévrisme intracrânien (collage R. D’Souza, NIH)" width="1400" height="607">
+                    <figcaption>Les anévrismes intracrâniens</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="img/glioblastome.webp" alt="Illustration d’un glioblastome" width="1400" height="788" loading="lazy">
+                    <figcaption>Glioblastome</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="img/cellule-glioblastome.webp" alt="Cellule de glioblastome observée au microscope" width="900" height="1164" loading="lazy">
+                    <figcaption>Cellule de glioblastome</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="img/echographie.webp" alt="Image d’échographie" width="796" height="480" loading="lazy">
+                    <figcaption>Imagerie en élasticité</figcaption>
+                </figure>
+                <button class="prev" type="button" aria-label="Image précédente">&#10094;</button>
+                <button class="next" type="button" aria-label="Image suivante">&#10095;</button>
             </section>
 
             <section id="profile">
-                <h2><i class="fas fa-user"></i>&nbsp;<span>Profil Académique et Scientifique</span></h2>
-                <p>Postdoctorant au sein de l’équipe <a href="https://pprime.fr/la-recherche/genie-mecanique-systemes-complexes/photomecanique-analyse-experimentale-en-mecanique-des-solides-pem/" target="_blank">PEM</a> (Photomécanique & analyse Expérimentale en Mécanique des solides) au sein du laboratoire Pprime à l’Université de Poitiers, il travaille dans le cadre du projet ANR InvABio sur le développement de méthodes inverses avancées pour l’identification en biomécanique cellulaire.</p>
-                <p>Ses recherches portent notamment sur la modélisation numérique 3D et l’étude des mécanismes d’invasion tumorale, dans une approche interdisciplinaire mêlant mathématiques appliquées, mécanique numérique et biologie cellulaire.</p>
-                <p>Il poursuit une étude sur le glioblastome, une tumeur cérébrale dont les cellules envahissent leur environnement en formant des invadopodes. Pour identifier les champs mécaniques qui se manifestent durant ce processus invasif, une méthode de complétion de données est utilisée. L’objectif est ici d’étendre cette méthode, la méthode de régularisation évanescente, à des cas en trois dimensions présentant des comportements anisotropes et hétérogènes.</p>
+                <h1><i class="fas fa-user" aria-hidden="true"></i> Hatem Zayeni, chercheur en mathématiques appliquées</h1>
+                <p>Docteur en mathématiques appliquées, Hatem Zayeni travaille sur la modélisation, l’analyse numérique et le calcul scientifique, avec un positionnement centré sur les <strong>problèmes inverses</strong>, l’<strong>assimilation de données</strong> et l’interaction modèles–données pour les EDP.</p>
+                <p>Il est actuellement postdoctorant au sein de l’équipe <a href="https://pprime.fr/la-recherche/genie-mecanique-systemes-complexes/photomecanique-analyse-experimentale-en-mecanique-des-solides-pem/" target="_blank" rel="noopener">PEM</a> (Photomécanique &amp; analyse Expérimentale en Mécanique des solides) du laboratoire <a href="https://pprime.fr/" target="_blank" rel="noopener">Pprime</a> (Université de Poitiers), dans le cadre du projet ANR InvABio, consacré au développement de méthodes inverses avancées pour l’identification de paramètres en biomécanique cellulaire.</p>
+                <p>Ses recherches portent sur la modélisation numérique 3D et l’étude des mécanismes d’invasion tumorale, à l’interface des mathématiques appliquées, de la mécanique numérique et de la biologie cellulaire. Il travaille notamment sur le <strong>glioblastome</strong>, une tumeur cérébrale dont les cellules envahissent leur environnement en formant des invadopodes. L’objectif est d’étendre la méthode de régularisation évanescente à des cas en trois dimensions présentant des comportements anisotropes et hétérogènes.</p>
+                <p>Plus largement, ses travaux articulent modélisation mathématique, analyse des EDP, régularisation et stratégies numériques pour reconstruire des informations non observables à partir de données partielles et bruitées, en mécanique des fluides comme en biomécanique.</p>
             </section>
+            <section id="en-bref">
+                <h2><i class="fas fa-bolt" aria-hidden="true"></i> En bref</h2>
+                <ul class="facts">
+                    <li><i class="fas fa-briefcase" aria-hidden="true"></i><span><strong>Poste actuel :</strong> postdoctorant, Institut Pprime, Université de Poitiers (depuis sept. 2025)</span></li>
+                    <li><i class="fas fa-graduation-cap" aria-hidden="true"></i><span><strong>Doctorat :</strong> mathématiques appliquées, ENIT &amp; Université de Caen Normandie (2023)</span></li>
+                    <li><i class="fas fa-book" aria-hidden="true"></i><span><strong>Publications :</strong> 5 articles en revue, 1 acte de conférence, 3 travaux en cours</span></li>
+                    <li><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span><strong>Enseignement :</strong> 242 heures en licence, master et cycle ingénieur</span></li>
+                </ul>
+            </section>
+            <section id="actualites">
+                <h2><i class="fas fa-newspaper" aria-hidden="true"></i> Actualités</h2>
+                <ul class="timeline">
+                    <li><span class="date">2026</span> Article publié dans <em>Wave Motion</em> : imagerie qualitative de plaques élastiques orthotropes. <a href="https://doi.org/10.1016/j.wavemoti.2026.103863" target="_blank" rel="noopener">Lire l’article</a></li>
+                    <li><span class="date">Juin 2026</span> Participation à <a href="https://www.lebesgue.fr/en/ADaBio26" target="_blank" rel="noopener">ADaBio26</a> (assimilation de données et problèmes inverses pour la biomédecine), Nantes.</li>
+                    <li><span class="date">Mai–juin 2026</span> École thématique CNRS <a href="https://mecabio2026.sciencesconf.org/" target="_blank" rel="noopener">MécaBio 2026</a>, La Roque-d’Anthéron.</li>
+                    <li><span class="date">Oct. 2025</span> Exposé à <a href="https://picof2025.sciencesconf.org/" target="_blank" rel="noopener">PICOF 2025</a>, Hammamet (Tunisie).</li>
+                    <li><span class="date">Sept. 2025</span> Début du postdoctorat à l’Institut Pprime (projet ANR InvABio).</li>
+                </ul>
+            </section>
+
+            <footer>© 2026 Hatem Zayeni · Dernière mise à jour : décembre 2026</footer>
         </main>
     </div>
-    <script>
-        let slideIndex = 1;
-        showSlides(slideIndex);
-
-        function plusSlides(n) {
-            showSlides(slideIndex += n);
-        }
-
-        function showSlides(n) {
-            let i;
-            let slides = document.getElementsByClassName("slide");
-            if (n > slides.length) {slideIndex = 1}
-            if (n < 1) {slideIndex = slides.length}
-            for (i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";
-            }
-            slides[slideIndex-1].style.display = "block";
-        }
-    </script>
-    <script src="background.js"></script>
-    <script src="user_count.js"></script>
+    <script src="background.js" defer></script>
+    <script src="slideshow.js" defer></script>
 </body>
 </html>

@@ -7,95 +7,88 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
         gtag('config', 'G-7GN6759CTG');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZAYENI Hatem - Contact</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Contact · Hatem Zayeni</title>
+    <meta name="description" content="Contacter Hatem Zayeni, postdoctorant à l’Institut Pprime, Université de Poitiers (site du Futuroscope).">
+    <meta name="author" content="Hatem Zayeni">
+    <meta name="theme-color" content="#1c1c22">
+    <link rel="canonical" href="https://hatem1264.github.io/website/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Hatem Zayeni">
+    <meta property="og:title" content="Contact · Hatem Zayeni">
+    <meta property="og:description" content="Contacter Hatem Zayeni, postdoctorant à l’Institut Pprime, Université de Poitiers (site du Futuroscope).">
+    <meta property="og:url" content="https://hatem1264.github.io/website/contact.html">
+    <meta property="og:image" content="https://hatem1264.github.io/website/img/profil.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="Photo de Hatem Zayeni">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="background-canvas"></canvas>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <canvas id="background-canvas" aria-hidden="true"></canvas>
     <div class="container">
         <aside class="sidebar">
             <div class="profile">
-                <img src="profile_pic.png" alt="Profile Picture" class="profile-img">
-                <h1><i class="fas fa-id-badge"></i>&nbsp;ZAYENI Hatem</h1>
-                <p>Post-doctorat en Mathématiques Appliquées</p>
-                <div style="margin-top: 15px;">
-                    <a href="cv.pdf" target="_blank" class="cv-button" style="display: inline-block; background-color: #007BFF; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);"><i class="fas fa-file-pdf"></i> Voir mon CV</a>
+                <img src="img/profil.webp" alt="Photo de Hatem Zayeni" class="profile-img" width="120" height="120">
+                <div class="profile-text">
+                    <p class="name">ZAYENI Hatem</p>
+                    <p class="role">Docteur en mathématiques appliquées<br>Postdoctorant à l’Institut Pprime</p>
+                    <a href="cv.pdf" target="_blank" rel="noopener" class="cv-button"><i class="fas fa-file-pdf" aria-hidden="true"></i> Voir mon CV</a>
                 </div>
             </div>
-            <nav>
+            <nav aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html"><i class="fas fa-user"></i>&nbsp;<span>Profil</span></a></li>
-                    <li><a href="education.html"><i class="fas fa-graduation-cap"></i>&nbsp;<span>Formation</span></a></li>
-                    <li><a href="skills.html"><i class="fas fa-cogs"></i>&nbsp;<span>Compétences</span></a></li>
-                    <li><a href="research.html"><i class="fas fa-flask"></i>&nbsp;<span>Recherche</span></a></li>
-                    <li><a href="publications.html"><i class="fas fa-book"></i>&nbsp;<span>Publications</span></a></li>
-                    <li><a href="teaching.html"><i class="fas fa-chalkboard-teacher"></i>&nbsp;<span>Enseignement</span></a></li>
-                    <li><a href="contact.html"><i class="fas fa-envelope-open-text"></i>&nbsp;<span>Contact</span></a></li>
+                    <li><a href="index.html"><i class="fas fa-user" aria-hidden="true"></i><span>Profil</span></a></li>
+                    <li><a href="education.html"><i class="fas fa-route" aria-hidden="true"></i><span>Parcours</span></a></li>
+                    <li><a href="research.html"><i class="fas fa-flask" aria-hidden="true"></i><span>Recherche</span></a></li>
+                    <li><a href="publications.html"><i class="fas fa-book" aria-hidden="true"></i><span>Publications</span></a></li>
+                    <li><a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Enseignement</span></a></li>
+                    <li><a href="skills.html"><i class="fas fa-cogs" aria-hidden="true"></i><span>Compétences</span></a></li>
+                    <li><a href="contact.html" aria-current="page"><i class="fas fa-envelope-open-text" aria-hidden="true"></i><span>Contact</span></a></li>
                 </ul>
             </nav>
             <div class="contact-info">
-                <a href="mailto:hatem.zayeni@univ-poitiers.fr" class="contact-link"><i class="fas fa-envelope"></i> Email</a>
-                <a href="https://github.com/hatem1264" target="_blank" class="contact-link"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.linkedin.com/in/zayeni-hatem-51ab61101/" target="_blank" class="contact-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://scholar.google.com/citations?user=fLQWpKAAAAAJ&hl=fr&oi=ao" target="_blank" class="contact-link"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                <a href="https://orcid.org/0000-0002-5217-9618" target="_blank" class="contact-link"><i class="fab fa-orcid"></i> ORCID</a>
+                <a href="mailto:hatem.zayeni@univ-poitiers.fr" class="contact-link" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a>
+                <a href="https://github.com/hatem1264" target="_blank" rel="noopener" class="contact-link" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+                <a href="https://www.linkedin.com/in/zayeni-hatem-51ab61101/" target="_blank" rel="noopener" class="contact-link" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                <a href="https://scholar.google.com/citations?user=fLQWpKAAAAAJ&amp;hl=fr" target="_blank" rel="noopener" class="contact-link" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a>
+                <a href="https://www.researchgate.net/profile/Hatem-Zayeni" target="_blank" rel="noopener" class="contact-link" aria-label="ResearchGate" title="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a>
+                <a href="https://orcid.org/0000-0002-5217-9618" target="_blank" rel="noopener" class="contact-link" aria-label="ORCID" title="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i><span>ORCID</span></a>
             </div>
         </aside>
 
-        <main class="content">
-            <section id="slideshow" class="slideshow-container">
-                <div class="slide fade">
-                    <img src="Frontiers_DsouzaBrain_BannerImage_1500x650_DSouza-Collage_FINAL.jpg">
-                    <div class="text">Recherche sur les anévrismes intracrâniens</div>
-                </div>
-                <div class="slide fade">
-                    <img src="echog.jpg">
-                    <div class="text">Analyse d'échographie</div>
-                </div>
-                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                <a class="next" onclick="plusSlides(1)">&#10095;</a>
-            </section>
-
+        <main id="contenu" class="content">
+            <h1 class="page-title"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Contact</h1>
             <section id="contact">
-                <h2><i class="fas fa-envelope-open-text"></i>&nbsp;<span>Contact</span></h2>
-                <p><strong>Courriel :</strong> <a href="mailto:hatem.zayeni@univ-poitiers.fr">hatem.zayeni@univ-poitiers.fr</a></p>
-                <p><strong>Téléphone :</strong> +33 7 59 89 63 21</p>
-                <p><strong>Adresse :</strong></p>
+                <h2><i class="fas fa-address-card" aria-hidden="true"></i> Me contacter</h2>
+                <ul class="facts">
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span><strong>Courriel :</strong> <a href="mailto:hatem.zayeni@univ-poitiers.fr">hatem.zayeni@univ-poitiers.fr</a></span></li>
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span><strong>Téléphone :</strong> <a href="tel:+33759896321">+33 7 59 89 63 21</a></span></li>
+                </ul>
+                <h3>Adresse</h3>
                 <address>
                     Institut Pprime – GMSC – SP2MI<br>
-                    bât. H1, site du Futuroscope<br>
+                    Bât. H1, site du Futuroscope<br>
                     Université de Poitiers<br>
                     86073 Poitiers, France
                 </address>
             </section>
+
+            <footer>© 2026 Hatem Zayeni · Dernière mise à jour : décembre 2026</footer>
         </main>
     </div>
-    <script>
-        let slideIndex = 1;
-        showSlides(slideIndex);
-
-        function plusSlides(n) {
-            showSlides(slideIndex += n);
-        }
-
-        function showSlides(n) {
-            let i;
-            let slides = document.getElementsByClassName("slide");
-            if (n > slides.length) {slideIndex = 1}
-            if (n < 1) {slideIndex = slides.length}
-            for (i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";
-            }
-            slides[slideIndex-1].style.display = "block";
-        }
-    </script>
-    <script src="background.js"></script>
+    <script src="background.js" defer></script>
 </body>
 </html>
