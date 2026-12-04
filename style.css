@@ -477,3 +477,27 @@ footer {
     html { scroll-behavior: auto; }
     .slide { transition: none; }
 }
+
+/* Sélecteur de langue FR / EN */
+.lang-switch {
+    display: inline-flex;
+    margin-left: 8px;
+    vertical-align: middle;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: var(--mono-font);
+    font-size: 0.85rem;
+}
+.lang-switch a {
+    padding: 6px 10px;
+    color: var(--fg-color);
+    line-height: 1.2;
+}
+.lang-switch a + a { border-left: 1px solid var(--border-color); }
+.lang-switch a:hover { color: var(--primary-accent); text-decoration: none; }
+.lang-switch a[aria-current] {
+    background-color: rgba(230, 126, 34, 0.15);
+    color: var(--primary-accent);
+    font-weight: 600;
+}
