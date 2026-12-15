@@ -520,3 +520,10 @@ footer {
     .lang-switch { justify-content: center; margin-top: 14px; }
     .lang-switch a { flex: 1; justify-content: center; }
 }
+
+/* Carrousel : une figure avec axes (graphique) reste entière, sans recadrage */
+.slide.slide-contain img { object-fit: contain; background-color: #111116; }
+.slide figcaption a { color: var(--secondary-accent); white-space: nowrap; }
+@media (max-width: 600px) {
+    .slide figcaption { font-size: 0.8rem; line-height: 1.4; padding: 6px 10px; }
+}
